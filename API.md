@@ -45,6 +45,7 @@ The entrypoint for both is the `script` function.
 - **exclude_python_modules** (List[str], optional): One or more regular expressions - that match Module names to exclude as. Such as `["__init__", "greetings"]`
 - **clean** (bool, optional): Specifies if the source code should be cleaned. Defaults to `False`.
 - **callback** (Callable[[Any, EventArgs], None], optional): Callback function.
+- **include_init_py** (bool, optional): Include ``__init__.py`` file. Defaults to False.
 
 **Returns:** `str` - The output as a string. (contents to be written into `.py` file).
 
@@ -190,6 +191,21 @@ def generate_my_script():
 </details>
 
 <details>
+<summary><a id="generating-init-py-file"><code>CALLBACK_GENERATING_INIT_PY_FILE</code></a></summary>
+
+[![permalink]](#user-content-generating-init-py-file)
+
+- `scriptmerge.CALLBACK_GENERATING_INIT_PY_FILE`
+  - Applies to `merge_py` and `merge_pyz`.
+  - Event is `EventArgs`.
+  - Event that is called when generating the `__init__.py` file.
+  - Event `event_data` is a dictionary with the following keys:
+    - `contents` (str): The contents of the `__init__.py` file. Can be modified.
+    - `clean` (bool): The clean value passed into the script function.
+
+</details>
+
+<details>
 <summary><a id="generating-prelude"><code>CALLBACK_GENERATING_PRELUDE</code></a></summary>
 
 [![permalink]](#user-content-generating-prelude)
@@ -202,21 +218,6 @@ def generate_my_script():
     - `prelude` (str): The contents of the prelude file. Can be modified. See [Prelude file](prelude)
     - `path` (str): The path passed into the script function.
     - `copy` (bool): If the shebang was copied from the original script if it existed.
-    - `clean` (bool): The clean value passed into the script function.
-
-</details>
-
-<details>
-<summary><a id="generating-init-py-file"><code>CALLBACK_GENERATING_INIT_PY_FILE</code></a></summary>
-
-[![permalink]](#user-content-generating-init-py-file)
-
-- `scriptmerge.CALLBACK_GENERATING_INIT_PY_FILE`
-  - Applies to `merge_pyz`.
-  - Event is `EventArgs`.
-  - Event that is called when generating the `__init__.py` file.
-  - Event `event_data` is a dictionary with the following keys:
-    - `contents` (str): The contents of the `__init__.py` file. Can be modified.
     - `clean` (bool): The clean value passed into the script function.
 
 </details>
