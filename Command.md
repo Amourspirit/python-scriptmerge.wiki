@@ -16,6 +16,13 @@ Optional arguments:
   - `-c`, `--clean` Remove docstring and comments from the script
   - `-x`, `--make-executable` Make the output file executable. **Not** a option for Windows.
 
+#### compilepy Flags
+
+Common Flags plus the following args.
+
+Optional arguments:
+
+- `-i`, `--init-py` Include `__init__.py` file in the output.
 
 #### compile_original Flags
 
