@@ -25,4 +25,4 @@ pip install scriptmerge
 
 ## Usage
 
-See [Command](/Command)
+See [Command](Command)
