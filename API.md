@@ -1,6 +1,4 @@
-## API
-
-### Introduction
+## Introduction
 
 scriptmerge can be used on the command line or as a Library.
 
@@ -68,7 +66,7 @@ def callback(source: Any, event: CancelEventArgs):
 ```
 `CancelEventArgs` is a subclass of `EventArgs` and has a `cancel` attribute that can be set to `True` to cancel the operation.
 
-#### EventArgs
+### EventArgs
 
 ```python
 class EventArgs:
@@ -78,7 +76,7 @@ class EventArgs:
         self.event_data = None
 ```
 
-#### CancelEventArgs
+### CancelEventArgs
 
 ```python
 class CancelEventArgs(EventArgs):
@@ -88,7 +86,7 @@ class CancelEventArgs(EventArgs):
         self.handled = False
 ```
 
-#### Event Data for callback
+### Event Data for callback
 
 The `name` attribute of `EventArgs` can be used to identify the event.
 The `event_data` attribute of `EventArgs` can be used to communicate data betweeb the event and the callback function.
@@ -123,7 +121,7 @@ def generate_my_script():
         file.write(output)
 ```
 
-##### Callback Event Names
+#### Callback Event Names
 
 <details>
 <summary><a id="generated-shebang"><code>CALLBACK_GENERATED_SHEBANG</code></a></summary>
@@ -255,7 +253,7 @@ def generate_my_script():
 </details>
 
 
-### Command Line Examples
+## Command Line Examples
 
 See [Command](Command)
 
