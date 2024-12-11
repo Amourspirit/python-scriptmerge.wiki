@@ -10,7 +10,10 @@ The entrypoint for both is the `script` function.
 
 ### script function
 
-#### merge_pyz.script function
+<details>
+<summary><a id="merge-pyz-script-fn"><strong>merge_pyz.script function</strong></a></summary>
+
+[![permalink]](#user-content-merge-pyz-script-fn)
 
 **Arguments:**
 
@@ -25,7 +28,12 @@ The entrypoint for both is the `script` function.
 
 **Returns:** `bytes` - The output as bytes (contents to be written into `.pyz` file).
 
-#### merge_py function.script function
+</details>
+
+<details>
+<summary><a id="merge-py-script-fn"><strong>merge_py.script function</strong></a></summary>
+
+[![permalink]](#user-content-merge-py-script-fn)
 
 **Arguments:**
 
@@ -39,6 +47,8 @@ The entrypoint for both is the `script` function.
 - **callback** (Callable[[Any, EventArgs], None], optional): Callback function.
 
 **Returns:** `str` - The output as a string. (contents to be written into `.py` file).
+
+</details>
 
 ### Calback function
 
@@ -114,6 +124,11 @@ def generate_my_script():
 
 ##### Callback Event Names
 
+<details>
+<summary><a id="generated-shebang"><code>CALLBACK_GENERATED_SHEBANG</code></a></summary>
+
+[![permalink]](#user-content-generated-shebang)
+
 - `scriptmerge.CALLBACK_GENERATED_SHEBANG`
   - Applies to `merge_pyz` and `merge_py`
   - Event is `CancelEventArgs`.
@@ -123,6 +138,14 @@ def generate_my_script():
     - `path` (str): The path passed into the script function.
     - `copy` (bool): If the shebang was copied from the original script if it existed.
     - `clean` (bool): The clean value passed into the script function.
+
+</details>
+
+<details>
+<summary><a id="generating-for-module"><code>CALLBACK_GENERATING_FOR_MODULE</code></a></summary>
+
+[![permalink]](#user-content-generating-for-module)
+
 - `scriptmerge.CALLBACK_GENERATING_FOR_MODULE`
   - Applies to `merge_pyz` and `merge_py`
   - Event is `CancelEventArgs`.
@@ -130,6 +153,14 @@ def generate_my_script():
   - Event `event_data` is a dictionary with the following keys:
     - `module` (ImportTarget): The import target of the module being generated. Can be replaced.
     - `exclude_python_modules` (Set[str]): The modules that are excluded. A new set can be applied.
+
+</details>
+
+<details>
+<summary><a id="generating-for-file"><code>CALLBACK_GENERATING_FOR_FILE</code></a></summary>
+
+[![permalink]](#user-content-generating-for-file)
+
 - `scriptmerge.CALLBACK_GENERATING_FOR_FILE`
   - Applies to `merge_pyz` and `merge_py`
   - Event is `CancelEventArgs`.
@@ -138,6 +169,14 @@ def generate_my_script():
     - `path` (str): The path of the file being generated. Can be modified.
     - `add_python_modules` (Set[str]): The modules included in the generation. A new set can be applied.
     - `exclude_python_modules` (Set[str]): The modules that are excluded. A new set can be applied.
+
+</details>
+
+<details>
+<summary><a id="generated-python-paths"><code>CALLBACK_GENERATED_PYTHON_PATHS</code></a></summary>
+
+[![permalink]](#user-content-generated-python-paths)
+
 - `scriptmerge.CALLBACK_GENERATED_PYTHON_PATHS`
   - Applies to `merge_pyz` and `merge_py`
   - Event is `EventArgs`.
@@ -147,6 +186,14 @@ def generate_my_script():
     - `path` (str): The path passed into the script function.
     - `copy` (bool): If the shebang was copied from the original script if it existed.
     - `clean` (bool): The clean value passed into the script function.
+
+</details>
+
+<details>
+<summary><a id="generating-prelude"><code>CALLBACK_GENERATING_PRELUDE</code></a></summary>
+
+[![permalink]](#user-content-generating-prelude)
+
 - `scriptmerge.CALLBACK_GENERATING_PRELUDE`
   - Applies to `merge_py`.
   - Event is `CancelEventArgs`.
@@ -156,6 +203,14 @@ def generate_my_script():
     - `path` (str): The path passed into the script function.
     - `copy` (bool): If the shebang was copied from the original script if it existed.
     - `clean` (bool): The clean value passed into the script function.
+
+</details>
+
+<details>
+<summary><a id="generating-init-py-file"><code>CALLBACK_GENERATING_INIT_PY_FILE</code></a></summary>
+
+[![permalink]](#user-content-generating-init-py-file)
+
 - `scriptmerge.CALLBACK_GENERATING_INIT_PY_FILE`
   - Applies to `merge_pyz`.
   - Event is `EventArgs`.
@@ -163,6 +218,14 @@ def generate_my_script():
   - Event `event_data` is a dictionary with the following keys:
     - `contents` (str): The contents of the `__init__.py` file. Can be modified.
     - `clean` (bool): The clean value passed into the script function.
+
+</details>
+
+<details>
+<summary><a id="generating-main-py-file"><code>CALLBACK_GENERATING_MAIN_PY_FILE</code></a></summary>
+
+[![permalink]](#user-content-generating-main-py-file)
+
 - `scriptmerge.CALLBACK_GENERATING_MAIN_PY_FILE`
   - Applies to `merge_pyz`.
   - Event is `EventArgs`.
@@ -171,6 +234,14 @@ def generate_my_script():
     - `dir` (str): The directory the `__main__.py` file is created in. This is a temp dir.
     - `path` (str): The path of the file being generated.
     - `clean` (bool): The clean value passed into the script function.
+
+</details>
+
+<details>
+<summary><a id="generating-main-py-file-content"><code>CALLBACK_GENERATED_MAIN_PY_FILE_CONTENT</code></a></summary>
+
+[![permalink]](#user-content-generating-main-py-file-content)
+
 - `scriptmerge.CALLBACK_GENERATED_MAIN_PY_FILE_CONTENT`
   - Applies to `merge_pyz`.
   - Event is `EventArgs`.
@@ -180,9 +251,11 @@ def generate_my_script():
     - `path` (str): The path of the file being generated.
     - `clean` (bool): The clean value passed into the script function.
 
+</details>
 
 
 ### Command Line Examples
 
 See [Command](Command)
 
+[permalink]: https://user-images.githubusercontent.com/4193389/271795513-7155e6fa-e5aa-46c5-8023-77fbf80a3e4b.svg
